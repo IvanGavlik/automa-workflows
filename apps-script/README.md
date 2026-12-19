@@ -1,0 +1,72 @@
+# apps-script
+
+`append-rows.gs` is a small Google Apps Script web app that appends scraped
+rows to the HZZ spreadsheet.
+
+## Which jobs use it
+
+All four jobs in `../jobs/`. Each ends with an HTTP Request block that POSTs
+its rows here, with its own tab name:
+
+| Job | Tab |
+|---|---|
+| `HZZ daily jobs` | `Sheet1` |
+| `HZZ-daily-ekonomisti` | `HZZ-ekonomisti` |
+| `HZZ-daily-trgovci` | `HZZ-trgovci` |
+| `hzz-daily-director` | `HZZ-direktori` |
+
+## What it does
+
+Receives `{"tab": "...", "rows": [{"title": "...", "link": "..."}]}` and
+appends the rows to that tab. It writes a `title,link` header if the tab is
+empty, skips blank rows, and returns `{ok, appended, firstRow}` or an error.
+It can only append, only to the four tabs above, and at most 2000 rows per
+call.
+
+## Problem it solves
+
+Automa's built-in Google Sheets block sends data through `api.automa.site`.
+On 2026-12-19 that server's TLS certificate had expired
+(`ERR_CERT_DATE_INVALID`), so every run failed with "Failed to fetch" and
+nothing reached the sheet. This script bypasses it: Automa posts straight to
+Google, with no Automa server, sign-in, or service-account sharing involved.
+
+## Where it is installed
+
+Inside the target Google Sheet (currently `hzz`), as a script bound to that
+spreadsheet. It must be created from that sheet's own **Extensions -> Apps
+Script** menu, not from script.google.com, because the script writes with
+`SpreadsheetApp.getActive()`, which only works for a bound script. The tabs
+named in `ALLOWED_TABS` must exist in that sheet.
+
+## Install
+
+1. Open the spreadsheet, then **Extensions -> Apps Script**.
+2. Select everything in the editor (`Ctrl+A`), delete it, paste the contents
+   of `append-rows.gs`, and save (`Ctrl+S`).
+3. Click **Deploy -> New deployment**, then the gear next to "Select type" ->
+   **Web app**. Set **Execute as: Me** and **Who has access: Anyone**, then **Deploy**.
+4. Approve the permission prompt. If Google says the app is unverified, choose
+   **Advanced -> Go to project** (it is your own script).
+5. Copy the **Web app URL** (ends in `/exec`) and open it in a browser. You
+   should see `{"ok":true,"service":"hzz append endpoint",...}`.
+6. In each job file in `../jobs/`, set the HTTP Request block's `url` to that
+   URL, then re-import the jobs into Automa (Automa keeps its own copy of each job).
+
+## Update
+
+After editing the script, use **Deploy -> Manage deployments -> pencil ->
+Version: New version -> Deploy**. A new deployment creates a new URL and the
+jobs would need updating and re-importing again.
+
+## Moving to another spreadsheet
+
+Repeat **Install** from the new sheet's **Extensions -> Apps Script**. The URL
+changes, so update the four jobs and re-import them. Make sure the new sheet
+has the four tabs.
+
+## Security
+
+The URL is the only protection: anyone who has it can append rows to those
+tabs (nothing more). Keep it private. Add a shared-secret check before
+putting the jobs in a shared repo.
