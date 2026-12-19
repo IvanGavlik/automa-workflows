@@ -9,11 +9,14 @@
  *   { "tab": "HZZ-trgovci", "rows": [ {"title": "...", "link": "..."}, ... ] }
  * `rows` may also be an array of arrays.
  *
+ * selekcija-gov rows are {title, location, link}; the other tabs {title, link}.
  * It can only append to the tabs listed in ALLOWED_TABS, never edits or
  * deletes, and rejects more than MAX_ROWS rows per call.
  */
-var ALLOWED_TABS = ['Sheet1', 'HZZ-ekonomisti', 'HZZ-trgovci', 'HZZ-direktori'];
+var ALLOWED_TABS = ['Sheet1', 'HZZ-ekonomisti', 'HZZ-trgovci', 'HZZ-direktori', 'selekcija-gov'];
 var COLUMNS = ['title', 'link'];
+// Tabs with their own column order; every other tab uses COLUMNS.
+var TAB_COLUMNS = { 'selekcija-gov': ['title', 'location', 'link'] };
 // Automa may key table rows by column id instead of column name.
 var COLUMN_IDS = ['ncayG', 'rMfqS'];
 var MAX_ROWS = 2000;
@@ -33,11 +36,12 @@ function doPost(e) {
       return json_({ ok: false, error: 'too many rows: ' + rows.length });
     }
 
-    var n = COLUMNS.length;
+    var cols = TAB_COLUMNS[body.tab] || COLUMNS;
+    var n = cols.length;
     var values = rows.map(function (r) {
       var out = [];
       for (var i = 0; i < n; i++) {
-        var v = Array.isArray(r) ? r[i] : (r[COLUMNS[i]] != null ? r[COLUMNS[i]] : r[COLUMN_IDS[i]]);
+        var v = Array.isArray(r) ? r[i] : (r[cols[i]] != null ? r[cols[i]] : r[COLUMN_IDS[i]]);
         out.push(v == null ? '' : String(v));
       }
       return out;
@@ -55,7 +59,7 @@ function doPost(e) {
       if (!sheet) return json_({ ok: false, error: 'tab not found: ' + body.tab });
       var last = sheet.getLastRow();
       if (last === 0) {
-        sheet.getRange(1, 1, 1, n).setValues([COLUMNS]);
+        sheet.getRange(1, 1, 1, n).setValues([cols]);
         last = 1;
       }
       sheet.getRange(last + 1, 1, values.length, n).setValues(values);

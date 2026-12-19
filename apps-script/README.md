@@ -5,7 +5,7 @@ rows to the HZZ spreadsheet.
 
 ## Which jobs use it
 
-All four jobs in `../jobs/`. Each ends with an HTTP Request block that POSTs
+All five jobs in `../jobs/`. Each ends with an HTTP Request block that POSTs
 its rows here, with its own tab name:
 
 | Job | Tab |
@@ -14,13 +14,14 @@ its rows here, with its own tab name:
 | `HZZ-daily-ekonomisti` | `HZZ-ekonomisti` |
 | `HZZ-daily-trgovci` | `HZZ-trgovci` |
 | `hzz-daily-director` | `HZZ-direktori` |
+| `selekcija-gov-daily` | `selekcija-gov` (columns `title,location,link`) |
 
 ## What it does
 
 Receives `{"tab": "...", "rows": [{"title": "...", "link": "..."}]}` and
 appends the rows to that tab. It writes a `title,link` header if the tab is
 empty, skips blank rows, and returns `{ok, appended, firstRow}` or an error.
-It can only append, only to the four tabs above, and at most 2000 rows per
+It can only append, only to the five tabs above, and at most 2000 rows per
 call.
 
 ## Problem it solves
