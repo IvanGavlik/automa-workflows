@@ -56,8 +56,25 @@ named in `ALLOWED_TABS` must exist in that sheet.
 ## Update
 
 After editing the script, use **Deploy -> Manage deployments -> pencil ->
-Version: New version -> Deploy**. A new deployment creates a new URL and the
-jobs would need updating and re-importing again.
+Version: New version -> Deploy**. The URL stays the same, so nothing else
+needs to change; just run the job again.
+
+## If the URL changed (new deployment)
+
+**Deploy -> New deployment** creates a new `/exec` URL. The jobs still point at
+the old one (which keeps serving the old code), so:
+
+1. Copy the new Web app URL and open it in a browser; expect `{"ok":true,...}`.
+2. Put it in each job file in `../jobs/`: replace the old URL in the HTTP
+   Request block's `url` in all four files.
+3. Re-upload (import) the four files into Automa. Automa keeps its own copy,
+   so editing the files on disk changes nothing until you re-import. Delete or
+   overwrite the old copies so you do not run a stale job.
+4. Run a job again and check **Log -> Data**: `sheetResponse` should show
+   `"ok": true` with `appended` and `firstRow`, then check the tab in the sheet.
+5. Optional: archive the old deployment under **Manage deployments** so
+   nothing keeps posting to it.
+6. Commit the updated job files.
 
 ## Moving to another spreadsheet
 
