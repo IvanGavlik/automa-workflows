@@ -14,7 +14,7 @@
  * It can only append to the tabs listed in ALLOWED_TABS, never edits or
  * deletes, and rejects more than MAX_ROWS rows per call.
  */
-var ALLOWED_TABS = ['Sheet1', 'HZZ-ekonomisti', 'HZZ-trgovci', 'HZZ-direktori', 'selekcija-gov', 'PGZ'];
+var ALLOWED_TABS = ['Sheet1', 'HZZ-ekonomisti', 'HZZ-trgovci', 'HZZ-direktori', 'selekcija-gov', 'PGZ', 'Grad-Rijeka'];
 var COLUMNS = ['title', 'link'];
 // Tabs with their own column order; every other tab uses COLUMNS.
 var TAB_COLUMNS = {
