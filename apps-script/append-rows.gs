@@ -9,14 +9,18 @@
  *   { "tab": "HZZ-trgovci", "rows": [ {"title": "...", "link": "..."}, ... ] }
  * `rows` may also be an array of arrays.
  *
- * selekcija-gov rows are {title, location, link}; the other tabs {title, link}.
+ * selekcija-gov rows are {title, location, link}; PGZ rows are
+ * {title, type, published, deadline, body, link}; the other tabs {title, link}.
  * It can only append to the tabs listed in ALLOWED_TABS, never edits or
  * deletes, and rejects more than MAX_ROWS rows per call.
  */
-var ALLOWED_TABS = ['Sheet1', 'HZZ-ekonomisti', 'HZZ-trgovci', 'HZZ-direktori', 'selekcija-gov'];
+var ALLOWED_TABS = ['Sheet1', 'HZZ-ekonomisti', 'HZZ-trgovci', 'HZZ-direktori', 'selekcija-gov', 'PGZ'];
 var COLUMNS = ['title', 'link'];
 // Tabs with their own column order; every other tab uses COLUMNS.
-var TAB_COLUMNS = { 'selekcija-gov': ['title', 'location', 'link'] };
+var TAB_COLUMNS = {
+  'selekcija-gov': ['title', 'location', 'link'],
+  'PGZ': ['title', 'type', 'published', 'deadline', 'body', 'link']
+};
 // Automa may key table rows by column id instead of column name.
 var COLUMN_IDS = ['ncayG', 'rMfqS'];
 var MAX_ROWS = 2000;

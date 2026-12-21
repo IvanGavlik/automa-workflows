@@ -5,7 +5,7 @@ rows to the HZZ spreadsheet.
 
 ## Which jobs use it
 
-All five jobs in `../jobs/`. Each ends with an HTTP Request block that POSTs
+All six jobs in `../jobs/`. Each ends with an HTTP Request block that POSTs
 its rows here, with its own tab name:
 
 | Job | Tab |
@@ -15,14 +15,15 @@ its rows here, with its own tab name:
 | `HZZ-daily-trgovci` | `HZZ-trgovci` |
 | `hzz-daily-director` | `HZZ-direktori` |
 | `selekcija-gov-daily` | `selekcija-gov` (columns `title,location,link`) |
+| `PGZ-natjecaji-daily` | `PGZ` (columns `title,type,published,deadline,body,link`) |
 
 ## What it does
 
 Receives `{"tab": "...", "rows": [{"title": "...", "link": "..."}]}` and
 appends the rows to that tab. It writes a `title,link` header if the tab is
 empty, skips blank rows, and returns `{ok, appended, firstRow}` or an error.
-It can only append, only to the five tabs above, and at most 2000 rows per
-call.
+It can only append, only to the six tabs above, and at most 2000 rows per
+call. Column order per tab is set in `TAB_COLUMNS` (default `title,link`).
 
 ## Problem it solves
 
@@ -67,8 +68,8 @@ the old one (which keeps serving the old code), so:
 
 1. Copy the new Web app URL and open it in a browser; expect `{"ok":true,...}`.
 2. Put it in each job file in `../jobs/`: replace the old URL in the HTTP
-   Request block's `url` in all four files.
-3. Re-upload (import) the four files into Automa. Automa keeps its own copy,
+   Request block's `url` in all six files.
+3. Re-upload (import) the six files into Automa. Automa keeps its own copy,
    so editing the files on disk changes nothing until you re-import. Delete or
    overwrite the old copies so you do not run a stale job.
 4. Run a job again and check **Log -> Data**: `sheetResponse` should show
@@ -80,8 +81,8 @@ the old one (which keeps serving the old code), so:
 ## Moving to another spreadsheet
 
 Repeat **Install** from the new sheet's **Extensions -> Apps Script**. The URL
-changes, so update the four jobs and re-import them. Make sure the new sheet
-has the four tabs.
+changes, so update the six jobs and re-import them. Make sure the new sheet
+has the tabs listed in `ALLOWED_TABS`.
 
 ## Security
 

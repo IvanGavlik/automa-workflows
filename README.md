@@ -42,5 +42,9 @@ from any project.
 
 - Do not commit tokens or API keys. The workflow file holds its settings in
   plain text.
+- `PGZ-natjecaji-daily` does not scrape the page: pgz.hr fills its list through an
+  AJAX call (`admin-ajax.php`, `action=natjecaji_page`), which the job calls
+  directly for the current and previous month. If the site changes that call,
+  the job sends nothing and reports the reason in `scrapeError`.
 - Automa's file format can change between versions; the exporting version is
   in the `extVersion` field.
