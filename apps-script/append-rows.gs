@@ -14,13 +14,14 @@
  * It can only append to the tabs listed in ALLOWED_TABS, never edits or
  * deletes, and rejects more than MAX_ROWS rows per call.
  */
-var ALLOWED_TABS = ['Sheet1', 'HZZ-ekonomisti', 'HZZ-trgovci', 'HZZ-direktori', 'selekcija-gov', 'PGZ', 'Grad-Rijeka', 'KD-cistoca', 'Sveucilite'];
+var ALLOWED_TABS = ['Sheet1', 'HZZ-ekonomisti', 'HZZ-trgovci', 'HZZ-direktori', 'selekcija-gov', 'PGZ', 'Grad-Rijeka', 'KD-cistoca', 'Sveucilite', 'autotrolej'];
 var COLUMNS = ['title', 'link'];
 // Tabs with their own column order; every other tab uses COLUMNS.
 var TAB_COLUMNS = {
   'selekcija-gov': ['title', 'location', 'link'],
   'PGZ': ['title', 'type', 'published', 'deadline', 'body', 'link'],
-  'Sveucilite': ['title', 'link', 'date']
+  'Sveucilite': ['title', 'link', 'date'],
+  'autotrolej': ['title', 'link', 'date']
 };
 // Automa may key table rows by column id instead of column name.
 var COLUMN_IDS = ['ncayG', 'rMfqS'];
