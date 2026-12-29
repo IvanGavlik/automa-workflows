@@ -5,7 +5,7 @@ rows to the HZZ spreadsheet.
 
 ## Which jobs use it
 
-All fourteen jobs in `../jobs/`. Each ends with an HTTP Request block that POSTs
+All fifteen jobs in `../jobs/`. Each ends with an HTTP Request block that POSTs
 its rows here, with its own tab name:
 
 | Job | Tab |
@@ -24,13 +24,14 @@ its rows here, with its own tab name:
 | `Euremotejobs-daily` | `EuropeanRemote-2` (`posted,title,company,countries,croatia,salary,link`; jobs from today and yesterday, repeats not removed) |
 | `EURES-daily` | `EURES` (`title,link,flag`; search results from the last day, repeats not removed) |
 | `GermanTechJobs-remote-daily` | `germantechjobs` (`title,link,ad`, where `ad` is `yes` for training ads; remote jobs with the English filter, repeats not removed). Scheduled daily at 09:00 |
+| `Arbeitnow-remote-daily` | `arbeitnow` (`title,link`; remote and English-speaking jobs from today and yesterday, repeats not removed). Scheduled daily at 09:00 |
 
 ## What it does
 
 Receives `{"tab": "...", "rows": [{"title": "...", "link": "..."}]}` and
 appends the rows to that tab. It writes a `title,link` header if the tab is
 empty, skips blank rows, and returns `{ok, appended, firstRow}` or an error.
-It can only append, only to the fourteen tabs above, and at most 2000 rows per
+It can only append, only to the fifteen tabs above, and at most 2000 rows per
 call. Column order per tab is set in `TAB_COLUMNS` (default `title,link`).
 
 ## Problem it solves
@@ -76,8 +77,8 @@ the old one (which keeps serving the old code), so:
 
 1. Copy the new Web app URL and open it in a browser; expect `{"ok":true,...}`.
 2. Put it in each job file in `../jobs/`: replace the old URL in the HTTP
-   Request block's `url` in all fourteen files.
-3. Re-upload (import) the fourteen files into Automa. Automa keeps its own copy,
+   Request block's `url` in all fifteen files.
+3. Re-upload (import) the fifteen files into Automa. Automa keeps its own copy,
    so editing the files on disk changes nothing until you re-import. Delete or
    overwrite the old copies so you do not run a stale job.
 4. Run a job again and check **Log -> Data**: `sheetResponse` should show
@@ -89,7 +90,7 @@ the old one (which keeps serving the old code), so:
 ## Moving to another spreadsheet
 
 Repeat **Install** from the new sheet's **Extensions -> Apps Script**. The URL
-changes, so update the fourteen jobs and re-import them. Make sure the new sheet
+changes, so update the fifteen jobs and re-import them. Make sure the new sheet
 has the tabs listed in `ALLOWED_TABS`.
 
 ## Security
