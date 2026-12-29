@@ -11,11 +11,12 @@
  *
  * selekcija-gov rows are {title, location, link}; PGZ rows are
  * {title, type, published, deadline, body, link}; EuropeanRemote-2 rows are
- * {posted, title, company, countries, croatia, salary, link}; the other tabs {title, link}.
+ * {posted, title, company, countries, croatia, salary, link}; germantechjobs rows are
+ * {title, link, ad}; the other tabs {title, link}.
  * It can only append to the tabs listed in ALLOWED_TABS, never edits or
  * deletes, and rejects more than MAX_ROWS rows per call.
  */
-var ALLOWED_TABS = ['Sheet1', 'HZZ-ekonomisti', 'HZZ-trgovci', 'HZZ-direktori', 'selekcija-gov', 'PGZ', 'Grad-Rijeka', 'KD-cistoca', 'Sveucilite', 'autotrolej', 'Rijeka-plus', 'EuropeanRemote-2', 'EURES'];
+var ALLOWED_TABS = ['Sheet1', 'HZZ-ekonomisti', 'HZZ-trgovci', 'HZZ-direktori', 'selekcija-gov', 'PGZ', 'Grad-Rijeka', 'KD-cistoca', 'Sveucilite', 'autotrolej', 'Rijeka-plus', 'EuropeanRemote-2', 'EURES', 'germantechjobs'];
 var COLUMNS = ['title', 'link'];
 // Tabs with their own column order; every other tab uses COLUMNS.
 var TAB_COLUMNS = {
@@ -25,7 +26,8 @@ var TAB_COLUMNS = {
   'autotrolej': ['title', 'link', 'date'],
   'Rijeka-plus': ['title'],
   'EuropeanRemote-2': ['posted', 'title', 'company', 'countries', 'croatia', 'salary', 'link'],
-  'EURES': ['title', 'link', 'flag']
+  'EURES': ['title', 'link', 'flag'],
+  'germantechjobs': ['title', 'link', 'ad']
 };
 // Automa may key table rows by column id instead of column name.
 var COLUMN_IDS = ['ncayG', 'rMfqS'];
